@@ -1,0 +1,53 @@
+/* Styles Tailwind pour tracking */
+
+.tracking-main {
+  @apply max-w-3xl mt-22.5 mb-25 px-8 mx-auto;
+}
+
+.back-to-orders-link {
+  @apply inline-block mb-7.5;
+}
+
+.tracking-delivery-date {
+  @apply text-2xl font-bold mb-2.5;
+}
+
+.tracking-product-info {
+  @apply mb-1;
+}
+
+.tracking-product-image {
+  @apply max-w-38 max-h-38 mt-6 mb-12;
+}
+
+.progress-labels-container {
+  @apply flex justify-between text-xl font-medium mb-4;
+}
+
+.current-status {
+  @apply text-amazon-success;
+}
+
+@media (max-width: 575px) {
+  .progress-labels-container {
+    @apply text-base;
+  }
+}
+
+@media (max-width: 450px) {
+  .progress-labels-container {
+    @apply flex-col mb-1;
+  }
+  
+  .progress-label {
+    @apply mb-1;
+  }
+}
+
+.progress-bar-container {
+  @apply h-6 w-full border border-gray-300 rounded-full overflow-hidden;
+}
+
+.progress-bar {
+  @apply h-full bg-green-500 rounded-full w-1/2;
+}

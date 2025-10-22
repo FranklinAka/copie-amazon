@@ -1,0 +1,263 @@
+/* Classes personnalisées pour remplacer les styles CSS existants */
+
+/* Styles de base */
+@layer base {
+  body {
+    @apply font-roboto text-amazon-text-gray m-0;
+  }
+  
+  p {
+    @apply m-0;
+  }
+  
+  button, select {
+    @apply cursor-pointer font-roboto;
+  }
+  
+  input, select, button {
+    @apply font-roboto;
+  }
+}
+
+/* Styles des boutons */
+@layer components {
+  .button-primary {
+    @apply text-amazon-text-gray bg-amazon-orange border border-amazon-orange-border rounded-lg cursor-pointer shadow-amazon;
+  }
+  
+  .button-primary:hover {
+    @apply bg-amazon-orange-hover border-amazon-orange-border-hover;
+  }
+  
+  .button-primary:active {
+    @apply bg-amazon-orange border-amazon-orange-border shadow-none;
+  }
+  
+  .button-secondary {
+    @apply text-amazon-text-gray bg-white border border-amazon-border-gray rounded-lg cursor-pointer shadow-amazon;
+  }
+  
+  .button-secondary:hover {
+    @apply bg-gray-50;
+  }
+  
+  .button-secondary:active {
+    @apply bg-blue-50 shadow-none;
+  }
+  
+  /* Limitation de texte à 2 lignes */
+  .limit-text-to-2-lines {
+    @apply line-clamp-2;
+  }
+  
+  /* Liens primaires */
+  .link-primary {
+    @apply text-amazon-blue cursor-pointer;
+  }
+  
+  .link-primary:hover {
+    @apply text-amazon-blue-hover;
+  }
+  
+  /* Styles des sélecteurs */
+  select {
+    @apply text-amazon-text-gray bg-amazon-light-gray border border-amazon-border-gray rounded-lg px-1 py-1 text-sm cursor-pointer shadow-amazon;
+  }
+  
+  select:focus,
+  input:focus {
+    @apply outline-none ring-2 ring-orange-400;
+  }
+}
+
+/* Header Amazon */
+.amazon-header {
+  @apply bg-amazon-dark text-white px-4 flex items-center justify-between fixed top-0 left-0 right-0 h-15 z-50;
+}
+
+.amazon-header-left-section {
+  @apply w-45;
+}
+
+@media (max-width: 800px) {
+  .amazon-header-left-section {
+    @apply w-auto;
+  }
+}
+
+.header-link {
+  @apply inline-block p-1.5 rounded-sm cursor-pointer no-underline border border-transparent;
+}
+
+.header-link:hover {
+  @apply border-white;
+}
+
+.amazon-logo {
+  @apply w-25 mt-1;
+}
+
+.amazon-mobile-logo {
+  @apply hidden;
+}
+
+@media (max-width: 575px) {
+  .amazon-logo {
+    @apply hidden;
+  }
+  
+  .amazon-mobile-logo {
+    @apply block h-9 mt-1;
+  }
+}
+
+.amazon-header-middle-section {
+  @apply flex-1 max-w-3xl mx-2.5 flex;
+}
+
+.search-bar {
+  @apply flex-1 w-0 text-base h-10 pl-4 border-0 rounded-l-md rounded-r-none;
+}
+
+.search-button {
+  @apply bg-amazon-search-bg border-0 w-11 h-10 rounded-r-md flex-shrink-0;
+}
+
+.search-icon {
+  @apply h-5.5 ml-0.5 mt-1;
+}
+
+.amazon-header-right-section {
+  @apply w-45 flex-shrink-0 flex justify-end;
+}
+
+.orders-link {
+  @apply text-white;
+}
+
+.returns-text {
+  @apply block text-xs;
+}
+
+.orders-text {
+  @apply block text-sm font-bold;
+}
+
+.cart-link {
+  @apply text-white flex items-center relative;
+}
+
+.cart-icon {
+  @apply w-12;
+}
+
+.cart-text {
+  @apply mt-3 text-sm font-bold;
+}
+
+.cart-quantity {
+  @apply text-amazon-warning text-base font-bold absolute top-1 left-5.5 w-6.5 text-center;
+}
+
+/* Styles de la page principale */
+.main {
+  @apply mt-15;
+}
+
+.products-grid {
+  @apply grid grid-cols-8;
+}
+
+@media (max-width: 2000px) {
+  .products-grid {
+    @apply grid-cols-7;
+  }
+}
+
+@media (max-width: 1600px) {
+  .products-grid {
+    @apply grid-cols-6;
+  }
+}
+
+@media (max-width: 1300px) {
+  .products-grid {
+    @apply grid-cols-5;
+  }
+}
+
+@media (max-width: 1000px) {
+  .products-grid {
+    @apply grid-cols-4;
+  }
+}
+
+@media (max-width: 800px) {
+  .products-grid {
+    @apply grid-cols-3;
+  }
+}
+
+@media (max-width: 575px) {
+  .products-grid {
+    @apply grid-cols-2;
+  }
+}
+
+@media (max-width: 450px) {
+  .products-grid {
+    @apply grid-cols-1;
+  }
+}
+
+.product-container {
+  @apply pt-10 pb-6 px-6 border-r border-b border-gray-200 flex flex-col;
+}
+
+.product-image-container {
+  @apply flex justify-center items-center h-45 mb-5;
+}
+
+.product-image {
+  @apply max-w-full max-h-full;
+}
+
+.product-name {
+  @apply h-10 mb-1;
+}
+
+.product-rating-container {
+  @apply flex items-center mb-2.5;
+}
+
+.product-rating-stars {
+  @apply w-25 mr-1.5;
+}
+
+.product-rating-count {
+  @apply text-amazon-blue cursor-pointer mt-1;
+}
+
+.product-price {
+  @apply font-bold mb-2.5;
+}
+
+.product-quantity-container {
+  @apply mb-4;
+}
+
+.product-spacer {
+  @apply flex-1;
+}
+
+.added-to-cart {
+  @apply text-amazon-success text-base flex items-center mb-2 opacity-0;
+}
+
+.added-to-cart img {
+  @apply h-5 mr-1;
+}
+
+.add-to-cart-button {
+  @apply w-full p-2 rounded-full;
+}

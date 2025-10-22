@@ -1,0 +1,195 @@
+/* Styles Tailwind pour checkout */
+
+.checkout-header {
+  @apply h-15 px-8 bg-white flex justify-center fixed top-0 left-0 right-0 z-50;
+}
+
+.header-content {
+  @apply w-full max-w-6xl flex items-center;
+}
+
+.checkout-header-left-section {
+  @apply w-37.5;
+}
+
+.checkout-header .amazon-logo {
+  @apply w-25 mt-3;
+}
+
+.checkout-header .amazon-mobile-logo {
+  @apply hidden;
+}
+
+@media (max-width: 575px) {
+  .checkout-header-left-section {
+    @apply w-auto;
+  }
+  
+  .checkout-header .amazon-logo {
+    @apply hidden;
+  }
+  
+  .checkout-header .amazon-mobile-logo {
+    @apply inline-block h-9 mt-1;
+  }
+}
+
+.checkout-header-middle-section {
+  @apply flex-1 flex-shrink-0 text-center text-2xl font-medium flex justify-center;
+}
+
+.return-to-home-link {
+  @apply text-blue-600 text-xl no-underline cursor-pointer;
+}
+
+@media (max-width: 1000px) {
+  .checkout-header-middle-section {
+    @apply text-xl mr-15;
+  }
+  
+  .return-to-home-link {
+    @apply text-lg;
+  }
+}
+
+@media (max-width: 575px) {
+  .checkout-header-middle-section {
+    @apply mr-1;
+  }
+}
+
+.checkout-header-right-section {
+  @apply text-right w-37.5;
+}
+
+@media (max-width: 1000px) {
+  .checkout-header-right-section {
+    @apply w-auto;
+  }
+}
+
+/* Styles de la page checkout */
+.checkout-main {
+  @apply max-w-6xl px-8 mt-35 mb-25 mx-auto;
+}
+
+.checkout-page-title {
+  @apply font-bold text-xl mb-4.5;
+}
+
+.checkout-grid {
+  @apply grid grid-cols-[1fr_350px] gap-3 items-start;
+}
+
+@media (max-width: 1000px) {
+  .checkout-main {
+    @apply max-w-lg;
+  }
+  
+  .checkout-grid {
+    @apply grid-cols-1;
+  }
+}
+
+.cart-item-container,
+.payment-summary {
+  @apply border border-gray-300 rounded p-4.5;
+}
+
+.cart-item-container {
+  @apply mb-3;
+}
+
+.payment-summary {
+  @apply pb-1;
+}
+
+@media (max-width: 1000px) {
+  .payment-summary {
+    @apply row-start-1 mb-3;
+  }
+}
+
+.delivery-date {
+  @apply text-green-600 font-bold text-lg mt-1 mb-5.5;
+}
+
+.cart-item-details-grid {
+  @apply grid grid-cols-[100px_1fr_1fr] gap-6;
+}
+
+@media (max-width: 1000px) {
+  .cart-item-details-grid {
+    @apply grid-cols-[100px_1fr] gap-7.5;
+  }
+}
+
+.checkout-product-image {
+  @apply max-w-full max-h-30 mx-auto;
+}
+
+.checkout-product-name {
+  @apply font-bold mb-2;
+}
+
+.checkout-product-price {
+  @apply text-red-600 font-bold mb-1;
+}
+
+.product-quantity .link-primary {
+  @apply ml-1;
+}
+
+@media (max-width: 1000px) {
+  .delivery-options {
+    @apply col-span-2;
+  }
+}
+
+.delivery-options-title {
+  @apply font-bold mb-2.5;
+}
+
+.delivery-option {
+  @apply grid grid-cols-[24px_1fr] mb-3 cursor-pointer;
+}
+
+.delivery-option-input {
+  @apply ml-0 cursor-pointer;
+}
+
+.delivery-option-date {
+  @apply text-green-600 font-medium mb-1;
+}
+
+.delivery-option-price {
+  @apply text-gray-500 text-sm;
+}
+
+.payment-summary-title {
+  @apply font-bold text-lg mb-3;
+}
+
+.payment-summary-row {
+  @apply grid grid-cols-[1fr_auto] text-sm mb-2;
+}
+
+.payment-summary-money {
+  @apply text-right;
+}
+
+.subtotal-row .payment-summary-money {
+  @apply border-t border-gray-300;
+}
+
+.subtotal-row div {
+  @apply pt-2;
+}
+
+.total-row {
+  @apply text-red-600 font-bold text-lg border-t border-gray-300 pt-4.5;
+}
+
+.place-order-button {
+  @apply w-full py-3 rounded-lg mt-3 mb-4;
+}

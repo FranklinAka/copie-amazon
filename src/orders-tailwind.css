@@ -1,0 +1,153 @@
+/* Styles Tailwind pour orders */
+
+.orders-main {
+  @apply max-w-3xl mt-22.5 mb-25 px-5 mx-auto;
+}
+
+.orders-page-title {
+  @apply font-bold text-2xl mb-6;
+}
+
+.orders-grid {
+  @apply grid grid-cols-1 gap-12;
+}
+
+.order-header {
+  @apply bg-gray-100 border border-amazon-border-gray flex items-center justify-between py-5 px-6 rounded-t-lg;
+}
+
+.order-header-left-section {
+  @apply flex flex-shrink-0;
+}
+
+.order-header-label {
+  @apply font-medium;
+}
+
+.order-date,
+.order-total {
+  @apply mr-11;
+}
+
+.order-header-right-section {
+  @apply flex-shrink;
+}
+
+@media (max-width: 575px) {
+  .order-header {
+    @apply flex-col items-start leading-6 p-4;
+  }
+  
+  .order-header-left-section {
+    @apply flex-col;
+  }
+  
+  .order-header-label {
+    @apply mr-1;
+  }
+  
+  .order-date,
+  .order-total {
+    @apply grid grid-cols-[auto_1fr] mr-0;
+  }
+  
+  .order-header-right-section {
+    @apply grid grid-cols-[auto_1fr];
+  }
+}
+
+.order-details-grid {
+  @apply p-10 px-6 border border-amazon-border-gray border-t-0 rounded-b-lg grid grid-cols-[110px_1fr_220px] gap-9 gap-y-15 items-center;
+}
+
+@media (max-width: 800px) {
+  .order-details-grid {
+    @apply grid-cols-[110px_1fr] gap-y-0 pb-2;
+  }
+}
+
+@media (max-width: 450px) {
+  .order-details-grid {
+    @apply grid-cols-1;
+  }
+}
+
+.orders-product-image-container {
+  @apply text-center;
+}
+
+.orders-product-image-container img {
+  @apply max-w-28 max-h-28;
+}
+
+.orders-product-name {
+  @apply font-bold mb-1;
+}
+
+.orders-product-delivery-date {
+  @apply mb-1;
+}
+
+.orders-product-quantity {
+  @apply mb-2;
+}
+
+.buy-again-button {
+  @apply text-sm w-35 h-9 rounded-lg flex items-center justify-center;
+}
+
+.buy-again-icon {
+  @apply w-6 mr-4;
+}
+
+.orders-product-actions {
+  @apply self-start;
+}
+
+.track-package-button {
+  @apply w-full text-sm p-2;
+}
+
+@media (max-width: 800px) {
+  .buy-again-button {
+    @apply mb-2.5;
+  }
+  
+  .orders-product-actions {
+    @apply col-start-2 mb-7.5;
+  }
+  
+  .track-package-button {
+    @apply w-35;
+  }
+}
+
+@media (max-width: 450px) {
+  .orders-product-image-container {
+    @apply text-center mb-6;
+  }
+  
+  .orders-product-image-container img {
+    @apply max-w-38 max-h-38;
+  }
+  
+  .orders-product-name {
+    @apply mb-2.5;
+  }
+  
+  .orders-product-quantity {
+    @apply mb-4;
+  }
+  
+  .buy-again-button {
+    @apply w-full mb-4;
+  }
+  
+  .orders-product-actions {
+    @apply col-auto mb-17.5;
+  }
+  
+  .track-package-button {
+    @apply w-full p-3;
+  }
+}
