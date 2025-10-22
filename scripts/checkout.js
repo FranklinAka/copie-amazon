@@ -20,7 +20,7 @@ async function loadPage() {
     });
 
   } catch (error) {
-    console.log('Unexpected error. Please try again later.');
+    console.log('Erreur inattendue. Veuillez réessayer plus tard.');
   }
 
   renderOrderSummary();

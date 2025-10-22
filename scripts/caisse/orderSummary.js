@@ -32,7 +32,7 @@ export function renderOrderSummary() {
         js-cart-item-container
         js-cart-item-container-${matchingProduct.id}">
         <div class="delivery-date">
-          Delivery date: ${dateString}
+          Date de livraison : ${dateString}
         </div>
 
         <div class="cart-item-details-grid">
@@ -49,22 +49,22 @@ export function renderOrderSummary() {
             <div class="product-quantity
               js-product-quantity-${matchingProduct.id}">
               <span>
-                Quantity: <span class="quantity-label">${cartItem.quantity}</span>
+                Quantité : <span class="quantity-label">${cartItem.quantity}</span>
               </span>
               <span class="update-quantity-link link-primary">
-                Update
+                Modifier
               </span>
               <span class="delete-quantity-link link-primary js-delete-link
                 js-delete-link-${matchingProduct.id}"
                 data-product-id="${matchingProduct.id}">
-                Delete
+                Supprimer
               </span>
             </div>
           </div>
 
           <div class="delivery-options">
             <div class="delivery-options-title">
-              Choose a delivery option:
+              Choisissez une option de livraison :
             </div>
             ${deliveryOptionsHTML(matchingProduct, cartItem)}
           </div>
@@ -87,7 +87,7 @@ export function renderOrderSummary() {
       );
 
       const priceString = deliveryOption.priceCents === 0
-        ? 'FREE'
+        ? 'GRATUIT'
         : `$${formatCurrency(deliveryOption.priceCents)} -`;
 
       const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
@@ -105,7 +105,7 @@ export function renderOrderSummary() {
               ${dateString}
             </div>
             <div class="delivery-option-price">
-              ${priceString} Shipping
+              ${priceString} Livraison
             </div>
           </div>
         </div>

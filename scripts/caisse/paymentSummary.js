@@ -22,39 +22,39 @@ export function renderPaymentSummary() {
 
   const paymentSummaryHTML = `
     <div class="payment-summary-title">
-      Order Summary
+      Résumé de la commande
     </div>
 
     <div class="payment-summary-row">
-      <div>Items (3):</div>
+      <div>Articles (3) :</div>
       <div class="payment-summary-money">
         $${formatCurrency(productPriceCents)}
       </div>
     </div>
 
     <div class="payment-summary-row">
-      <div>Shipping &amp; handling:</div>
+      <div>Livraison et manutention :</div>
       <div class="payment-summary-money">
         $${formatCurrency(shippingPriceCents)}
       </div>
     </div>
 
     <div class="payment-summary-row subtotal-row">
-      <div>Total before tax:</div>
+      <div>Total avant taxes :</div>
       <div class="payment-summary-money">
         $${formatCurrency(totalBeforeTaxCents)}
       </div>
     </div>
 
     <div class="payment-summary-row">
-      <div>Estimated tax (10%):</div>
+      <div>Taxe estimée (10%) :</div>
       <div class="payment-summary-money">
         $${formatCurrency(taxCents)}
       </div>
     </div>
 
     <div class="payment-summary-row total-row">
-      <div>Order total:</div>
+      <div>Total de la commande :</div>
       <div class="payment-summary-money">
         $${formatCurrency(totalCents)}
       </div>
@@ -62,7 +62,7 @@ export function renderPaymentSummary() {
 
     <button class="place-order-button button-primary
       js-place-order">
-      Place your order
+      Passer votre commande
     </button>
   `;
 
@@ -86,7 +86,7 @@ export function renderPaymentSummary() {
         addOrder(order);
 
       } catch (error) {
-        console.log('Unexpected error. Try again later.');
+        console.log('Erreur inattendue. Réessayez plus tard.');
       }
 
       window.location.href = 'orders.html';
