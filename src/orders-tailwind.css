@@ -30,7 +30,7 @@
 }
 
 .order-header-right-section {
-  @apply flex-shrink;
+  @apply shrink;
 }
 
 @media (max-width: 575px) {

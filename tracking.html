@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <meta charset="UTF-8">
     <title>Suivi</title>
 
     <!-- This code is needed for responsive design to work.
@@ -89,10 +90,8 @@
       </div>
     </div>
 
-    <script>
-      const url = new URL(window.location.href);
-      console.log(url.searchParams.get('orderId'));
-      console.log(url.searchParams.get('productId'));
-    </script>
+    <script type="module" src="scripts/header.js"></script>
+    <script type="module" src="scripts/tracking.js"></script>
+    <script type="module" src="scripts/auth.js"></script>
   </body>
 </html>

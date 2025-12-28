@@ -1,21 +1,18 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <meta charset="UTF-8">
     <title>Projet Amazon</title>
-
-    <!-- This code is needed for responsive design to work.
-      (Responsive design = make the website look good on
-      smaller screen sizes like a phone or a tablet). -->
+    <!-- Nécessaire pour le responsive : adapter l'affichage aux écrans mobiles/tablettes. -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- Load a font called Roboto from Google Fonts. -->
+    <!-- Charge la police Roboto depuis Google Fonts. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="./src/output.css" rel="stylesheet">
-    <link href="./src/amazon-tailwind.css" rel="stylesheet">
   </head>
   <body>
+    <!-- En-tête (navbar Amazon : logo, recherche, compte, panier) -->
     <div class="amazon-header">
       <div class="amazon-header-left-section">
         <a href="amazon.html" class="header-link">
@@ -35,11 +32,24 @@
       </div>
 
       <div class="amazon-header-right-section">
+        <div class="account-menu header-link">
+          <a class="account-link" href="#" onclick="return false;">
+            <span class="account-greeting js-account-greeting">Bonjour, Identifiez-vous</span>
+            <span class="account-title">Compte et listes</span>
+            <span class="caret caret-down"></span>
+            <span class="caret caret-up"></span>
+          </a>
+          <div class="account-dropdown">
+            <div class="p-3">
+              <button class="button-primary w-full py-2 rounded js-open-login">Identifiez-vous</button>
+              <div class="text-center text-sm mt-2">Nouveau client ? <a href="#" class="link-primary js-open-signup">Commencer ici.</a></div>
+            </div>
+          </div>
+        </div>
         <a class="orders-link header-link" href="orders.html">
           <span class="returns-text">Retours</span>
           <span class="orders-text">& Commandes</span>
         </a>
-
         <a class="cart-link header-link" href="checkout.html">
           <img class="cart-icon" src="images/icons/cart-icon.png">
           <div class="cart-quantity js-cart-quantity">0</div>
@@ -47,12 +57,81 @@
         </a>
       </div>
     </div>
-
+    <!-- Contenu principal : grille des produits -->
     <div class="main">
       <div class="products-grid js-products-grid">
       </div>
     </div>
-
+    <!-- Auth modals -->
+    <div class="modal js-login-modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Connexion</h3>
+          <button class="modal-close js-close-login">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form class="js-login-form">
+            <label class="form-label">Adresse e-mail</label>
+            <input type="email" required class="form-input js-login-email">
+            <label class="form-label mt-2">Mot de passe</label>
+            <input type="password" required class="form-input js-login-password">
+            <button class="button-primary w-full py-2 rounded mt-3">Se connecter</button>
+            <div class="text-center text-sm mt-2">Nouveau client ? <a href="#" class="link-primary js-switch-to-signup">Créer un compte</a></div>
+            <div class="text-center mt-3">
+              <button type="button" class="google-btn js-google-signin">Continuer avec Google</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="modal js-signup-modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Créer un compte</h3>
+          <button class="modal-close js-close-signup">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form class="js-signup-form">
+            <div class="grid-2">
+              <div>
+                <label class="form-label">Nom</label>
+                <input required class="form-input js-su-lastname">
+              </div>
+              <div>
+                <label class="form-label">Prénom</label>
+                <input required class="form-input js-su-firstname">
+              </div>
+            </div>
+            <label class="form-label mt-2">Ville</label>
+            <select class="form-input js-su-city" required></select>
+            <label class="form-label mt-2 js-su-area-label">Commune / Quartier</label>
+            <select class="form-input js-su-area" required></select>
+            <label class="form-label mt-2">Numéro de téléphone</label>
+            <input type="tel" class="form-input js-su-phone" required>
+            <label class="form-label mt-2">Adresse e-mail</label>
+            <input type="email" class="form-input js-su-email" required>
+            <div class="grid-2 mt-2">
+              <div>
+                <label class="form-label">Mot de passe</label>
+                <input type="password" class="form-input js-su-password" required minlength="6">
+              </div>
+              <div>
+                <label class="form-label">Confirmez le mot de passe</label>
+                <input type="password" class="form-input js-su-confirm" required minlength="6">
+              </div>
+            </div>
+            <div class="text-red-600 text-sm mt-2 js-su-error hidden"></div>
+            <button class="button-primary w-full py-2 rounded mt-3">Créer mon compte</button>
+            <div class="text-center mt-3">
+              <button type="button" class="google-btn js-google-signup">Créer avec Google</button>
+            </div>
+            <div class="text-center text-sm mt-2">Déjà inscrit ? <a href="#" class="link-primary js-switch-to-login">Se connecter</a></div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="scripts/header.js"></script>
     <script type="module" src="scripts/amazon.js"></script>
+    <script type="module" src="scripts/auth.js"></script>
   </body>
 </html>

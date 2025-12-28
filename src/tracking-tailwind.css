@@ -49,5 +49,5 @@
 }
 
 .progress-bar {
-  @apply h-full bg-green-500 rounded-full w-1/2;
+  @apply h-full bg-green-500 rounded-full w-1/2 transition-all duration-500 ease-linear;
 }

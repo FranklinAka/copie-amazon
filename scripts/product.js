@@ -1,8 +1,8 @@
+﻿// product.js — commentaires FR
 import { products, loadProducts, loadProductsFetch, getProduct } from '../data/products.js';
 import { addToCart, calculateCartQuantity } from '../data/cart.js';
 import { formatCurrency } from './utils/money.js';
 import { ciLocations } from './data/ci-locations.js';
-import { attachSearchSuggestions } from './utils/search-suggest.js';
 
 function getParam(name) {
   const url = new URL(window.location.href);
@@ -70,11 +70,41 @@ async function main() {
 
   const addBtn = document.querySelector('.js-add-to-cart-detail');
   const qtySel = document.querySelector('.js-quantity');
+  if (addBtn) {
+    // Inject a lightweight confirmation message right after the button
+    let msg = document.querySelector('.js-detail-add-message');
+    if (!msg) {
+      msg = document.createElement('div');
+      msg.className = 'js-detail-add-message flex items-center gap-2 text-green-600 font-medium mt-3 h-6 transition-opacity duration-300 ease-in-out opacity-0 invisible';
+      msg.innerHTML = `
+        <div class="w-4 h-4 bg-green-600 rounded-full flex items-center justify-center shrink-0">
+          <svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+        <span class="leading-none inline-block">Ajouté</span>`;
+      addBtn.insertAdjacentElement('afterend', msg);
+    }
+  }
+
   if (addBtn && qtySel) {
     addBtn.addEventListener('click', () => {
       const qty = Number(qtySel.value || '1');
       for (let i = 0; i < qty; i++) addToCart(product.id);
       updateCartHeader();
+
+      // Show the confirmation for 2 seconds without layout shift
+      const messageElement = document.querySelector('.js-detail-add-message');
+      if (messageElement) {
+        messageElement.classList.remove('opacity-0', 'invisible');
+        const prevTid = messageElement.dataset.tid ? Number(messageElement.dataset.tid) : 0;
+        if (prevTid) clearTimeout(prevTid);
+        const tid = setTimeout(() => {
+          messageElement.classList.add('opacity-0', 'invisible');
+          delete messageElement.dataset.tid;
+        }, 2000);
+        messageElement.dataset.tid = String(tid);
+      }
     });
   }
 
@@ -88,10 +118,8 @@ async function main() {
   if (searchBtn) searchBtn.addEventListener('click', goSearch);
   if (searchInput) searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') goSearch(); });
 
-  attachSearchSuggestions({ onSelect: (q) => {
-    const text = (searchInput?.value || q || '').trim();
-    if (text) window.location.href = `amazon.html?search=${encodeURIComponent(text)}`;
-  }});
+  // suggestions désactivées
 }
 
 main();
+

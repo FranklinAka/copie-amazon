@@ -1,5 +1,7 @@
+﻿// Catalogue produits : classes (Product, Clothing, Appliance) + chargements (API publique → local → démo)
 import {formatCurrency} from '../scripts/utils/money.js';
 
+// Renvoie l'objet produit correspondant à un id
 export function getProduct(productId) {
   let matchingProduct;
 
@@ -12,12 +14,14 @@ export function getProduct(productId) {
   return matchingProduct;
 }
 
+// Classe de base Produit
 class Product {
   id;
   image;
   name;
   rating;
   priceCents;
+  keywords;
 
   constructor(productDetails) {
     this.id = productDetails.id;
@@ -25,21 +29,26 @@ class Product {
     this.name = productDetails.name;
     this.rating = productDetails.rating;
     this.priceCents = productDetails.priceCents;
+    this.keywords = productDetails.keywords;
   }
 
+  // URL de l'image d'étoiles (notation)
   getStarsUrl() {
     return `images/ratings/rating-${this.rating.stars * 10}.png`;
   }
 
+  // Prix formaté en FCFA
   getPrice() {
-    return `$${formatCurrency(this.priceCents)}`;
+    return `${formatCurrency(this.priceCents)}`;
   }
 
+  // Informations complémentaires (spécifiques aux sous‑classes)
   extraInfoHTML() {
     return '';
   }
 }
 
+// Sous‑classe : vêtement (affiche un lien tableau des tailles)
 class Clothing extends Product {
   sizeChartLink;
 
@@ -48,12 +57,44 @@ class Clothing extends Product {
     this.sizeChartLink = productDetails.sizeChartLink;
   }
 
+  // Informations complémentaires (spécifiques aux sous‑classes)
   extraInfoHTML() {
     // super.extraInfoHTML();
     return `
       <a href="${this.sizeChartLink}" target="_blank">
-        Size chart
+        tableau des tailles
       </a>
+    `;
+  }
+}
+
+// 17h: Appliance type extends Product
+// Sous‑classe : appareil électroménager (liens notice/garantie)
+class Appliance extends Product {
+  instructionsLink;
+  warrantyLink;
+
+  constructor(productDetails) {
+    super(productDetails);
+    this.instructionsLink = productDetails.instructionsLink;
+    this.warrantyLink = productDetails.warrantyLink;
+  }
+
+  // Informations complémentaires (spécifiques aux sous‑classes)
+  extraInfoHTML() {
+    const instr = this.instructionsLink || 'https://supersimple.dev/images/appliance-instructions.png';
+    const warr = this.warrantyLink || 'https://supersimple.dev/images/appliance-warranty.png';
+    return `
+      <div class="appliance-extra text-sm space-x-3">
+        <a class="inline-flex items-center gap-1 link-primary" href="${instr}" target="_blank" rel="noopener noreferrer">
+          <img src="https://supersimple.dev/images/appliance-instructions.png" alt="Instructions" style="height:16px;width:16px;display:inline-block;"/>
+          <span>Instructions</span>
+        </a>
+        <a class="inline-flex items-center gap-1 link-primary" href="${warr}" target="_blank" rel="noopener noreferrer">
+          <img src="https://supersimple.dev/images/appliance-warranty.png" alt="Garantie" style="height:16px;width:16px;display:inline-block;"/>
+          <span>Garantie</span>
+        </a>
+      </div>
     `;
   }
 }
@@ -89,27 +130,61 @@ const object3 = {
 object3.method();
 */
 
-export let products = [];
+export let products = []; // cache en mémoire des produits chargés
 
+// Surcharges : remplace les noms anglais par des noms FR si présents dans backend/products.json
+const nameOverrides = {};
+
+function loadNameOverrides() {
+  // Charge un fichier local si pr├®sent. Ignorer silencieusement en cas d'erreur.
+  return fetch('backend/products.json')
+    .then((r) => (r.ok ? r.json() : []))
+    .then((list) => {
+      if (!Array.isArray(list)) return;
+      list.forEach((it) => {
+        if (it && it.id && typeof it.name === 'string') {
+          nameOverrides[it.id] = it.name;
+        }
+      });
+    })
+    .catch(() => {});
+}
+
+// Preferred async loader: try public API first, then remote fallback
+// Charge les produits en priorité via API publique (same‑origin), sinon fallback démo
 export function loadProductsFetch() {
-  const promise = fetch(
-    'https://supersimplebackend.dev/products'
-  ).then((response) => {
-    return response.json();
-  }).then((productsData) => {
-    products = productsData.map((productDetails) => {
-      if (productDetails.type === 'clothing') {
-        return new Clothing(productDetails);
-      }
-      return new Product(productDetails);
+  function handleProducts(productsData, sourceLabel) {
+    return loadNameOverrides().finally(() => {
+      products = productsData.map((details) => {
+        const productDetails = enrichProductDetails({ ...details });
+        if (nameOverrides[productDetails.id]) {
+          productDetails.name = nameOverrides[productDetails.id];
+        }
+        if (productDetails.type === 'clothing') {
+          return new Clothing(productDetails);
+        }
+        if (productDetails.type === 'appliance') {
+          return new Appliance(productDetails);
+        }
+        return new Product(productDetails);
+      });
+      console.log(`load products (${sourceLabel})`);
     });
+  }
 
-    console.log('load products');
-  }).catch((error) => {
-    console.log('Unexpected error. Please try again later.');
-  });
-
-  return promise;
+  // 1) Try same-origin public API if available
+  return fetch('/api/public/products', { credentials: 'include' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error('public api not available'))))
+    .then((data) => handleProducts(data, 'public-api'))
+    .catch(() => {
+      // 2) Fallback to remote demo backend
+      return fetch('https://supersimplebackend.dev/products')
+        .then((response) => response.json())
+        .then((data) => handleProducts(data, 'remote'))
+        .catch(() => {
+          console.log('Unexpected error. Please try again later.');
+        });
+    });
 }
 /*
 loadProductsFetch().then(() => {
@@ -117,28 +192,88 @@ loadProductsFetch().then(() => {
 });
 */
 
+// Charge les produits et appelle un callback quand prêts
 export function loadProducts(fun) {
-  const xhr = new XMLHttpRequest();
-
-  xhr.addEventListener('load', () => {
-    products = JSON.parse(xhr.response).map((productDetails) => {
-      if (productDetails.type === 'clothing') {
-        return new Clothing(productDetails);
-      }
-      return new Product(productDetails);
+  // 0) Préfère l'API publique (même origine) si disponible
+  fetch('/api/public/products', { credentials: 'include' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error('no public api'))))
+    .then((list) => {
+      return loadNameOverrides().finally(() => {
+        products = list.map((details) => {
+          const productDetails = enrichProductDetails({ ...details });
+          if (nameOverrides[productDetails.id]) {
+            productDetails.name = nameOverrides[productDetails.id];
+          }
+          if (productDetails.type === 'clothing') {
+            return new Clothing(productDetails);
+          }
+          if (productDetails.type === 'appliance') {
+            return new Appliance(productDetails);
+          }
+          return new Product(productDetails);
+        });
+        console.log('load products (public-api)');
+        if (typeof fun === 'function') fun();
+      });
+    })
+    .catch(() => {
+      // 1) Essaye d'abord le JSON local (développement/hors‑ligne)
+      fetch('backend/products.json')
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error('local products not available'))))
+        .then((parsed) => {
+          return loadNameOverrides().finally(() => {
+            products = parsed.map((details) => {
+              const productDetails = enrichProductDetails({ ...details });
+              if (nameOverrides[productDetails.id]) {
+                productDetails.name = nameOverrides[productDetails.id];
+              }
+              if (productDetails.type === 'clothing') {
+                return new Clothing(productDetails);
+              }
+              if (productDetails.type === 'appliance') {
+                return new Appliance(productDetails);
+              }
+              return new Product(productDetails);
+            });
+            console.log('load products (local)');
+            if (typeof fun === 'function') fun();
+          });
+        })
+        .catch(() => {
+          // 2) Retombe sur la source distante de démonstration
+          loadProductsFetch()
+            .then(() => { if (typeof fun === 'function') fun(); })
+            .catch(() => {
+              console.log('Unexpected error. Please try again later.');
+              if (typeof fun === 'function') fun();
+            });
+        });
     });
+}
 
-    console.log('load products');
+// Helper: enrich remote data with local types/links for appliances
+function enrichProductDetails(details) {
+  const d = { ...details };
 
-    fun();
-  });
+  // Known appliance product IDs from the dataset
+  const applianceIds = new Set([
+    '54e0eccd-8f36-462b-b68a-8182611d9add', // Toaster
+    'c2a82c5e-aff4-435f-9975-517cfaba2ece', // Kettle
+    '0d7f9afa-2efe-4fd9-b0fd-ba5663e0a524', // Coffeemaker
+    '77a845b1-16ed-4eac-bdf9-5b591882113d'  // Blender
+  ]);
 
-  xhr.addEventListener('error', (error) => {
-    console.log('Unexpected error. Please try again later.');
-  });
+  const isApplianceById = d.id && applianceIds.has(d.id);
+  const isApplianceByKeyword = Array.isArray(d.keywords) && d.keywords.includes('appliances');
 
-  xhr.open('GET', 'https://supersimplebackend.dev/products');
-  xhr.send();
+  if (isApplianceById || isApplianceByKeyword) {
+    d.type = 'appliance';
+    d.instructionsLink = d.instructionsLink || 'https://supersimple.dev/images/appliance-instructions.png';
+    d.warrantyLink = d.warrantyLink || 'https://supersimple.dev/images/appliance-warranty.png';
+  }
+
+  // Ensure clothing continues to work (already provided by backend for some items)
+  return d;
 }
 
 /*
@@ -840,3 +975,4 @@ export const products = [
   return new Product(productDetails);
 });
 */
+

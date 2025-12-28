@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   content: [
     "./*.html",
     "./scripts/**/*.js",
@@ -30,8 +30,34 @@ module.exports = {
         'amazon-focus': '0 0 0 2px rgb(255, 153, 0)',
       },
       spacing: {
+        // Existing
         '18': '4.5rem',
         '88': '22rem',
+        // Needed by custom CSS (@apply)
+        '4.5': '1.125rem',
+        '5.5': '1.375rem',
+        '6.5': '1.625rem',
+        '7.5': '1.875rem',
+        '11': '2.75rem',
+        '15': '3.75rem',
+        '17.5': '4.375rem',
+        '22.5': '5.625rem',
+        '25': '6.25rem',
+        '30': '7.5rem',
+        '35': '8.75rem',
+        '37.5': '9.375rem',
+        '38': '9.5rem',
+        '45': '11.25rem'
+      },
+      maxWidth: {
+        // Allow max-w-28/max-w-38 in CSS
+        '28': '7rem',
+        '38': '9.5rem'
+      },
+      maxHeight: {
+        // Allow max-h-30/max-h-38 in CSS
+        '30': '7.5rem',
+        '38': '9.5rem'
       }
     },
   },

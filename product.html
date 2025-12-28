@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Détails du produit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="./src/output.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="amazon-header">
+      <div class="amazon-header-left-section">
+        <a href="amazon.html" class="header-link">
+          <img class="amazon-logo" src="images/amazon-logo-white.png">
+          <img class="amazon-mobile-logo" src="images/amazon-mobile-logo-white.png">
+        </a>
+      </div>
+      <div class="amazon-header-middle-section">
+        <input class="search-bar" type="text" placeholder="Rechercher">
+        <button class="search-button">
+          <img class="search-icon" src="images/icons/search-icon.png">
+        </button>
+      </div>
+      <div class="amazon-header-right-section">
+        <div class="account-menu header-link">
+          <a class="account-link" href="#" onclick="return false;">
+            <span class="account-greeting js-account-greeting">Bonjour, Identifiez-vous</span>
+            <span class="account-title">Compte et listes</span>
+            <span class="caret caret-down"></span>
+            <span class="caret caret-up"></span>
+          </a>
+          <div class="account-dropdown">
+            <div class="p-3">
+              <button class="button-primary w-full py-2 rounded js-open-login">Identifiez-vous</button>
+              <div class="text-center text-sm mt-2">Nouveau client ? <a href="#" class="link-primary js-open-signup">Commencer ici.</a></div>
+            </div>
+          </div>
+        </div>
+        <a class="orders-link header-link" href="orders.html">
+          <span class="returns-text">Retours</span>
+          <span class="orders-text">& Commandes</span>
+        </a>
+        <a class="cart-link header-link" href="checkout.html">
+          <img class="cart-icon" src="images/icons/cart-icon.png">
+          <div class="cart-quantity js-cart-quantity"></div>
+          <div class="cart-text">Panier</div>
+        </a>
+      </div>
+    </div>
+
+    <main class="mt-15 px-4 max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Bloc unique: image + description -->
+        <div class="md:col-span-2 bg-white p-4 rounded border border-gray-200">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <img class="w-full object-contain js-product-image" alt="Produit">
+            </div>
+            <div>
+              <h1 class="text-2xl font-bold mb-3 js-product-name"></h1>
+              <div class="text-2xl font-bold mb-2 js-product-price"></div>
+              <div class="flex items-center mb-4">
+                <img class="h-5 mr-2 js-product-stars" alt="rating">
+                <span class="text-amazon-blue cursor-pointer js-product-rating-count"></span>
+              </div>
+
+              <div class="mb-4">
+                <label class="block text-sm mb-1">Quantité</label>
+                <select class="border rounded px-2 py-1 js-quantity">
+                  <option value="1" selected>1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                </select>
+              </div>
+
+              <button class="button-primary px-4 py-3 rounded-full text-base js-add-to-cart-detail">Ajouter au panier</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panneau livraison aligné sur la même ligne -->
+        <aside class="bg-white p-4 rounded border border-gray-200">
+          <h2 class="font-bold mb-3">LIVRAISON & RETOURS</h2>
+          <div class="mb-3">
+            <div class="text-sm mb-1">Choisissez le lieu</div>
+            <select class="w-full border rounded px-2 py-2 js-city"></select>
+          </div>
+          <div class="mb-3">
+            <div class="text-sm mb-1 js-area-label">Commune / Quartier</div>
+            <select class="w-full border rounded px-2 py-2 js-area"></select>
+          </div>
+
+          <div class="flex items-start mt-4">
+            <img src="images/icons/delivery.svg" onerror="this.style.display='none'" class="w-6 h-6 mr-3" alt="delivery">
+            <div class="text-sm">
+              frais de livraison à partir de <span class="font-medium">1 000 FCFA</span>.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Auth modals -->
+    <div class="modal js-login-modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Connexion</h3>
+          <button class="modal-close js-close-login">X</button>
+        </div>
+        <div class="modal-body">
+          <form class="js-login-form">
+            <label class="form-label">Adresse email</label>
+            <input type="email" required class="form-input js-login-email">
+            <label class="form-label mt-2">Mot de passe</label>
+            <input type="password" required class="form-input js-login-password">
+            <button class="button-primary w-full py-2 rounded mt-3">Se connecter</button>
+            <div class="text-center text-sm mt-2">Nouveau client ? <a href="#" class="link-primary js-switch-to-signup">Créer un compte</a></div>
+            <div class="text-center mt-3">
+              <button type="button" class="google-btn js-google-signin">Continuer avec Google</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal js-signup-modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Créer un compte</h3>
+          <button class="modal-close js-close-signup">×</button>
+        </div>
+        <div class="modal-body">
+          <form class="js-signup-form">
+            <div class="grid-2">
+              <div>
+                <label class="form-label">Nom</label>
+                <input required class="form-input js-su-lastname">
+              </div>
+              <div>
+                <label class="form-label">Prénom</label>
+                <input required class="form-input js-su-firstname">
+              </div>
+            </div>
+            <label class="form-label mt-2">Ville</label>
+            <select class="form-input js-su-city" required></select>
+            <label class="form-label mt-2 js-su-area-label">Commune / Quartier</label>
+            <select class="form-input js-su-area" required></select>
+            <label class="form-label mt-2">Numéro de téléphone</label>
+            <input type="tel" class="form-input js-su-phone" required>
+            <label class="form-label mt-2">Adresse e‑mail</label>
+            <input type="email" class="form-input js-su-email" required>
+            <div class="grid-2 mt-2">
+              <div>
+                <label class="form-label">Mot de passe</label>
+                <input type="password" class="form-input js-su-password" required minlength="6">
+              </div>
+              <div>
+                <label class="form-label">Confirmez le mot de passe</label>
+                <input type="password" class="form-input js-su-confirm" required minlength="6">
+              </div>
+            </div>
+            <div class="text-red-600 text-sm mt-2 js-su-error hidden"></div>
+            <button class="button-primary w-full py-2 rounded mt-3">Créer mon compte</button>
+            <div class="text-center mt-3">
+              <button type="button" class="google-btn js-google-signup">Créer avec Google</button>
+            </div>
+            <div class="text-center text-sm mt-2">Déjà inscrit ? <a href="#" class="link-primary js-switch-to-login">Se connecter</a></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="scripts/header.js"></script>
+    <script type="module" src="scripts/product.js"></script>
+    <script type="module" src="scripts/auth.js"></script>
+  </body>
+  </html>

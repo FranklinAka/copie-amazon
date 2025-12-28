@@ -140,6 +140,26 @@
   @apply ml-1;
 }
 
+/* 14g/h/i: quantity editing controls */
+.quantity-input {
+  width: 30px;
+  display: none;
+}
+
+.save-quantity-link {
+  display: none;
+}
+
+.is-editing-quantity .quantity-input,
+.is-editing-quantity .save-quantity-link {
+  display: initial;
+}
+
+.is-editing-quantity .update-quantity-link,
+.is-editing-quantity .quantity-label-container {
+  display: none;
+}
+
 @media (max-width: 1000px) {
   .delivery-options {
     @apply col-span-2;
@@ -151,7 +171,7 @@
 }
 
 .delivery-option {
-  @apply grid grid-cols-[24px_1fr] mb-3 cursor-pointer;
+  @apply grid grid-cols-[24px_1fr] gap-x-2 mb-3 cursor-pointer;
 }
 
 .delivery-option-input {
@@ -188,6 +208,15 @@
 
 .total-row {
   @apply text-red-600 font-bold text-lg border-t border-gray-300 pt-4.5;
+}
+
+/* Masquer les lignes Subtotal et Taxe dans le récapitulatif */
+.subtotal-row {
+  display: none;
+}
+
+.subtotal-row + .payment-summary-row {
+  display: none;
 }
 
 .place-order-button {

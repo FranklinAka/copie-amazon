@@ -1,1 +1,51 @@
 @import "tailwindcss";
+/* Import custom Tailwind-based styles so the CLI processes @apply */
+@import "./amazon-tailwind.css";
+@import "./checkout-tailwind.css";
+@import "./orders-tailwind.css";
+@import "./tracking-tailwind.css";
+
+/* Tailwind v4 CSS-first theme tokens so custom utilities work */
+@theme {
+  /* Colors */
+  --color-amazon-orange: #ffd814;
+  --color-amazon-orange-hover: #f7ca00;
+  --color-amazon-orange-border: #fcd200;
+  --color-amazon-orange-border-hover: #f2c200;
+  --color-amazon-blue: #017cb6;
+  --color-amazon-blue-hover: #c45000;
+  --color-amazon-dark: #131921;
+  --color-amazon-light-gray: #f0f0f0;
+  --color-amazon-border-gray: #d5d9d9;
+  --color-amazon-text-gray: #212121;
+  --color-amazon-success: #067d62;
+  --color-amazon-warning: #f08804;
+  --color-amazon-search-bg: #febd69;
+
+  /* Shadows */
+  --shadow-amazon: 0 2px 5px rgba(213, 217, 217, 0.5);
+  --shadow-amazon-focus: 0 0 0 2px rgb(255, 153, 0);
+
+  /* Spacing scale extensions */
+  --spacing-4\.5: 1.125rem;
+  --spacing-5\.5: 1.375rem;
+  --spacing-6\.5: 1.625rem;
+  --spacing-7\.5: 1.875rem;
+  --spacing-11: 2.75rem;
+  --spacing-15: 3.75rem;
+  --spacing-17\.5: 4.375rem;
+  --spacing-18: 4.5rem;
+  --spacing-22\.5: 5.625rem;
+  --spacing-25: 6.25rem;
+  --spacing-30: 7.5rem;
+  --spacing-35: 8.75rem;
+  --spacing-37\.5: 9.375rem;
+  --spacing-38: 9.5rem;
+  --spacing-45: 11.25rem;
+  --spacing-88: 22rem;
+
+  /* Extra size tokens for max-w/max-h shortcuts */
+  --size-28: 7rem;
+  --size-30: 7.5rem;
+  --size-38: 9.5rem;
+}
